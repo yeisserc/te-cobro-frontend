@@ -23,11 +23,8 @@ export function ClientsLayout() {
 
   if (isClientFormRoute(pathname)) {
     return (
-      <div className="workspace">
+      <div className="workspace workspace-form">
         <Outlet />
-        <div className="desktop-only">
-          <ClientList />
-        </div>
       </div>
     )
   }
