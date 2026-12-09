@@ -60,6 +60,9 @@ export default function LoginPage() {
         <div className="auth-brand">
           <p className="brand-mark">{APP_NAME}</p>
           <p className="brand-tagline">Gestor de clientes y cobranza</p>
+          <p className="auth-brand-note">
+            Envía los cobros por WhatsApp, recibe los comprobantes y verifica los pagos.
+          </p>
         </div>
 
         <section className="auth-panel">
