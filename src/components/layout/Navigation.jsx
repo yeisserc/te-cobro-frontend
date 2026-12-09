@@ -1,5 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import { useAppData } from '../../context/AppDataContext'
+import { APP_NAME } from '../../lib/constants'
 import { ROUTES } from '../../lib/routes'
 import { IconBank, IconClients, IconCollections, IconHome } from '../icons/NavIcons'
 
@@ -54,6 +56,58 @@ export function TopNav() {
         Banco
       </Link>
     </nav>
+  )
+}
+
+export function SideNav() {
+  const { pathname } = useLocation()
+  const { logout, currentUser } = useAuth()
+  const refreshCollections = useCollectionsNavRefresh()
+  const companyName = currentUser?.companyName?.trim()
+
+  return (
+    <aside className="side-nav">
+      <div className="side-nav-brand">
+        <p className="brand-mark">{APP_NAME}</p>
+        <p className="brand-tagline">{companyName || 'Gestor de clientes y cobranza'}</p>
+      </div>
+
+      <nav className="side-nav-links" aria-label="Navegacion principal">
+        <Link
+          to={ROUTES.home}
+          className={`side-nav-link ${pathname === ROUTES.home ? 'active' : ''}`}
+        >
+          <IconHome className="nav-icon" />
+          Inicio
+        </Link>
+        <Link
+          to={ROUTES.clients}
+          className={`side-nav-link ${pathname.startsWith(ROUTES.clients) ? 'active' : ''}`}
+        >
+          <IconClients className="nav-icon" />
+          Clientes
+        </Link>
+        <Link
+          to={ROUTES.collections}
+          className={`side-nav-link ${pathname.startsWith(ROUTES.collections) ? 'active' : ''}`}
+          onClick={refreshCollections}
+        >
+          <IconCollections className="nav-icon" />
+          Cobranza
+        </Link>
+        <Link
+          to={ROUTES.bank}
+          className={`side-nav-link ${pathname.startsWith(ROUTES.bank) ? 'active' : ''}`}
+        >
+          <IconBank className="nav-icon" />
+          Banco
+        </Link>
+      </nav>
+
+      <button type="button" className="btn-ghost side-nav-logout" onClick={logout}>
+        Salir
+      </button>
+    </aside>
   )
 }
 

@@ -129,7 +129,7 @@ export default function BankPage() {
   }
 
   return (
-    <div className="workspace workspace-stack">
+    <div className="workspace workspace-stack desk-split">
       <section className="panel">
         <div className="panel-head">
           <h2>Banca en línea</h2>

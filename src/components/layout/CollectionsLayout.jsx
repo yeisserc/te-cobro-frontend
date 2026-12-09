@@ -41,11 +41,8 @@ export function CollectionsLayout() {
 
   if (isCollectionFormRoute(pathname)) {
     return (
-      <div className="workspace">
+      <div className="workspace workspace-form">
         <Outlet />
-        <div className="desktop-only">
-          <CollectionList />
-        </div>
       </div>
     )
   }

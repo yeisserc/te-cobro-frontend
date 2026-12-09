@@ -12,7 +12,7 @@ import {
 } from '../../lib/routes'
 import { ErrorBanner, SuccessBanner } from '../ui/Banners'
 import { IconClients, IconCollections } from '../icons/NavIcons'
-import { BottomNav, TopNav } from './Navigation'
+import { BottomNav, SideNav, TopNav } from './Navigation'
 
 function getSectionMeta(pathname, clientsCount, collectionsCount, totalCurrentDebt, hasBankAccount) {
   if (pathname.startsWith(ROUTES.clients)) {
@@ -109,6 +109,7 @@ function AppLayout() {
 
   return (
     <div className="app-root">
+      <SideNav />
       <main className="app-shell">
         <header className="header">
           <div className="header-brand">

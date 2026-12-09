@@ -310,6 +310,30 @@ export function CollectionForm() {
           </div>
         )}
 
+        {form.frequency === 'Mensual' && (
+          <label className="field">
+            <span>Día de cobro</span>
+            <select
+              required
+              value={form.collectionDay}
+              onChange={(event) =>
+                setForm((prev) => ({ ...prev, collectionDay: event.target.value }))
+              }
+            >
+              <option value="">Selecciona día</option>
+              {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
+                <option key={d} value={String(d)}>
+                  {d}
+                </option>
+              ))}
+              <option value={LAST_MONTH_DAY}>{LAST_MONTH_DAY_LABEL}</option>
+            </select>
+            {form.collectionDay === LAST_MONTH_DAY ? (
+              <p className="field-note">Se enviará el último día del mes.</p>
+            ) : null}
+          </label>
+        )}
+
         {Number(form.installments) > 0 ? (
           <fieldset className="field">
             <legend>Cuotas que no se cobran</legend>
@@ -340,30 +364,6 @@ export function CollectionForm() {
             </div>
           </fieldset>
         ) : null}
-
-        {form.frequency === 'Mensual' && (
-          <label className="field">
-            <span>Día de cobro</span>
-            <select
-              required
-              value={form.collectionDay}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, collectionDay: event.target.value }))
-              }
-            >
-              <option value="">Selecciona día</option>
-              {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
-                <option key={d} value={String(d)}>
-                  {d}
-                </option>
-              ))}
-              <option value={LAST_MONTH_DAY}>{LAST_MONTH_DAY_LABEL}</option>
-            </select>
-            {form.collectionDay === LAST_MONTH_DAY ? (
-              <p className="field-note">Se enviará el último día del mes.</p>
-            ) : null}
-          </label>
-        )}
 
         <div className="actions-row">
           <AsyncButton type="submit" className="btn-primary" disabled={!hasClients} loading={saving}>
