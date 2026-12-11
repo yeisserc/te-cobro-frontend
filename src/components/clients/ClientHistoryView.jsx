@@ -171,7 +171,7 @@ export function ClientHistoryView() {
             <h2>Historial de pagos</h2>
             <p>
               {historyClient
-                ? `${formatClientPhone(historyClient)}${historyClient.nickname ? ` · ${historyClient.nickname}` : ''}`
+                ? formatClientPhone(historyClient)
                 : 'Cargando cliente...'}
             </p>
           </div>

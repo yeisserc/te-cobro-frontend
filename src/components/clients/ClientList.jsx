@@ -82,7 +82,7 @@ export function ClientList({ showCreateButton = false }) {
   const normalizedQuery = query.trim().toLowerCase()
   const visible = summaries.filter(({ client }) => {
     if (!normalizedQuery) return true
-    const haystack = `${clientName(client)} ${client.nickname || ''} ${formatClientPhone(client)}`.toLowerCase()
+    const haystack = `${clientName(client)} ${formatClientPhone(client)}`.toLowerCase()
     return haystack.includes(normalizedQuery)
   })
 

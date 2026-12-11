@@ -15,7 +15,6 @@ export const LAST_MONTH_DAY_LABEL = 'Último del mes'
 export const clientInitialForm = {
   firstName: '',
   lastName: '',
-  nickname: '',
   phoneCode: '',
   phoneNumber: '',
 }

@@ -31,7 +31,6 @@ export function ClientForm() {
     setForm({
       firstName: client.firstName,
       lastName: client.lastName ?? '',
-      nickname: client.nickname || '',
       phoneCode: formatPhoneCode(client.phoneCode),
       phoneNumber: client.phoneNumber || '',
     })
@@ -45,7 +44,6 @@ export function ClientForm() {
       userId: currentUser.id,
       firstName: form.firstName.trim(),
       lastName: (form.lastName ?? '').trim(),
-      nickname: form.nickname.trim(),
       phoneCode: form.phoneCode.trim(),
       phoneNumber: form.phoneNumber.trim(),
     }
@@ -108,14 +106,6 @@ export function ClientForm() {
             />
           </label>
         </div>
-        <label className="field">
-          <span>Apodo</span>
-          <input
-            placeholder="Opcional"
-            value={form.nickname}
-            onChange={(event) => setForm((prev) => ({ ...prev, nickname: event.target.value }))}
-          />
-        </label>
         <div className="field">
           <span>Teléfono</span>
           <div className="phone-row">
