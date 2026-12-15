@@ -7,9 +7,11 @@ import { API_URL } from '../../lib/constants'
 import { apiRequest } from '../../lib/api'
 import { subscribeWhatsappStatus } from '../../lib/whatsappStatusSocket'
 import {
+  canMarkInstallmentPaid,
   formatClientPhone,
   formatCollectionDay,
   formatDateTime,
+  isManualPayment,
   money,
   sendStatus,
 } from '../../lib/format'
@@ -17,6 +19,7 @@ import { ROUTES } from '../../lib/routes'
 import { IconBack } from '../icons/NavIcons'
 import { PaymentStatus } from './PaymentStatus'
 import { WhatsappDeliveryStatus } from '../whatsapp/WhatsappDeliveryStatus'
+import { ConfirmDialog } from '../ui/ConfirmDialog'
 
 function paymentScreenshotSrc(paymentId) {
   const base = String(API_URL || '').replace(/\/$/, '')
@@ -95,10 +98,13 @@ function applyWhatsappStatus(history, update) {
 export function ClientHistoryView() {
   const { clientId } = useParams()
   const { currentUser } = useAuth()
-  const { clients, setError } = useAppData()
+  const { clients, setError, setSuccess, reloadData } = useAppData()
   const [historyData, setHistoryData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [preview, setPreview] = useState(null)
+  const [pendingPaid, setPendingPaid] = useState(null)
+  const [markingPaid, setMarkingPaid] = useState(false)
+  const [historyVersion, setHistoryVersion] = useState(0)
 
   const client = clients.find((item) => item.id === clientId)
 
@@ -128,7 +134,31 @@ export function ClientHistoryView() {
     return () => {
       cancelled = true
     }
-  }, [clientId, setError])
+  }, [clientId, setError, historyVersion])
+
+  async function handleMarkPaid() {
+    if (!pendingPaid || markingPaid) return
+    setMarkingPaid(true)
+    setError('')
+    setSuccess('')
+    try {
+      const result = await apiRequest(`collections/${pendingPaid.id}/mark-paid`, {
+        method: 'POST',
+        body: JSON.stringify({ installmentNumber: Number(pendingPaid.currentInstallment) }),
+      })
+      await reloadData()
+      setSuccess(
+        `Cuota ${result.installmentNumber} marcada como pagada (${money.format(result.amountUsd)}).`,
+      )
+      setPendingPaid(null)
+      setHistoryVersion((version) => version + 1)
+    } catch (requestError) {
+      setError(requestError.message)
+      setPendingPaid(null)
+    } finally {
+      setMarkingPaid(false)
+    }
+  }
 
   useEffect(() => {
     if (!currentUser?.id || !clientId) return undefined
@@ -189,16 +219,27 @@ export function ClientHistoryView() {
       ) : (
         historyData.collections.map((collection) => (
           <section key={collection.id} className="panel history-collection">
-            <div className="panel-head">
-              <h2>{collection.concept}</h2>
-              <p>
-                {collection.frequency}
-                {collection.collectionDay
-                  ? collection.collectionDay.trim().toLowerCase() === 'ultimo'
-                    ? ' · Último del mes'
-                    : ` · Día ${formatCollectionDay(collection.collectionDay)}`
-                  : ''}
-              </p>
+            <div className="panel-head history-collection-head">
+              <div>
+                <h2>{collection.concept}</h2>
+                <p>
+                  {collection.frequency}
+                  {collection.collectionDay
+                    ? collection.collectionDay.trim().toLowerCase() === 'ultimo'
+                      ? ' · Último del mes'
+                      : ` · Día ${formatCollectionDay(collection.collectionDay)}`
+                    : ''}
+                </p>
+              </div>
+              {canMarkInstallmentPaid(collection) ? (
+                <button
+                  type="button"
+                  className="table-btn quiet history-mark-paid"
+                  onClick={() => setPendingPaid(collection)}
+                >
+                  Marcar cuota {collection.currentInstallment} como pagada
+                </button>
+              ) : null}
             </div>
             <dl className="data-card-fields data-card-fields-grid history-summary">
               <div>
@@ -230,12 +271,15 @@ export function ClientHistoryView() {
                     const latestPayment = send.payments?.[0]
                     return (
                       <article key={send.id} className="data-card">
-                        <div className="data-card-header">
+                          <div className="data-card-header">
                           <div className="data-card-title">
                             <h3>Cuota {send.installmentNumber}</h3>
                             <p className="data-card-concept">{formatDateTime(send.sentAt)}</p>
                           </div>
-                          <PaymentStatus status={sendStatus(send)} />
+                          <PaymentStatus
+                            status={sendStatus(send)}
+                            manual={isManualPayment(latestPayment)}
+                          />
                         </div>
                         <dl className="data-card-fields data-card-fields-grid">
                           <div>
@@ -302,7 +346,10 @@ export function ClientHistoryView() {
                             <td>{money.format(send.amountUsd)}</td>
                             <td>{Number(send.amountBs).toFixed(2)}</td>
                             <td>
-                              <PaymentStatus status={sendStatus(send)} />
+                              <PaymentStatus
+                                status={sendStatus(send)}
+                                manual={isManualPayment(latestPayment)}
+                              />
                             </td>
                             <td>{latestPayment?.referenceNumber || '-'}</td>
                             <td>
@@ -331,6 +378,23 @@ export function ClientHistoryView() {
           </section>
         ))
       )}
+
+      <ConfirmDialog
+        open={Boolean(pendingPaid)}
+        title="Marcar como pagado"
+        tone="primary"
+        confirmLabel="Marcar pagado"
+        message={
+          pendingPaid
+            ? `Se registrará la cuota ${pendingPaid.currentInstallment} de ${pendingPaid.concept || 'esta cobranza'} como pagada. Úsalo cuando el cliente te envió el comprobante directo y no por el bot.`
+            : ''
+        }
+        loading={markingPaid}
+        onConfirm={handleMarkPaid}
+        onCancel={() => {
+          if (!markingPaid) setPendingPaid(null)
+        }}
+      />
 
       {preview
         ? createPortal(

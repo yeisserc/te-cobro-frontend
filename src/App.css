@@ -397,6 +397,31 @@ html.keyboard-open .auth-shell {
   margin-bottom: 0.75rem;
 }
 
+.history-collection-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.history-mark-paid {
+  flex: 0 1 auto;
+  width: auto;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 639px) {
+  .history-collection-head {
+    flex-direction: column;
+  }
+
+  .history-mark-paid {
+    width: 100%;
+  }
+}
+
 .panel-head h2 {
   margin: 0;
   font-family: var(--font-body);
@@ -1138,6 +1163,12 @@ tbody tr:hover {
   color: #b42318;
 }
 
+.table-btn.quiet {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
 .table-btn.accent {
   border: none;
   background: #12815d;
@@ -1485,6 +1516,7 @@ tbody tr:hover {
   .workspace-stack .client-row-actions,
   .workspace-stack .client-row-actions:has(.collection-send-actions) {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     width: max-content;
     max-width: 100%;
@@ -2433,10 +2465,7 @@ tbody tr:hover {
 }
 
 .client-row-actions .collection-send-actions {
-  display: flex;
-  flex-wrap: nowrap;
-  min-width: 0;
-  margin: 0;
+  display: contents;
 }
 
 .client-row-actions .home-btn,
@@ -2463,6 +2492,17 @@ tbody tr:hover {
   color: #fff;
 }
 
+.client-row-actions .collection-send-actions .table-btn.quiet {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.client-row-actions .collection-send-actions .table-btn.quiet:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
 .client-row-actions:has(.collection-send-actions) {
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 1fr 1fr;
 }

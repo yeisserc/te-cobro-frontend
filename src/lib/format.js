@@ -80,6 +80,17 @@ export function paymentStatusLabel(status) {
   return status || 'Sin pago'
 }
 
+export function canMarkInstallmentPaid(collection) {
+  if (!collection) return false
+  const current = Number(collection.currentInstallment)
+  const skipped = skippedInstallmentList(collection.skippedInstallments).includes(current)
+  return Number(collection.currentDebt) > 0 && current <= Number(collection.installments) && !skipped
+}
+
+export function isManualPayment(payment) {
+  return payment?.status === 'verified' && !payment.screenshotUrl
+}
+
 export function sendStatus(send) {
   const latest = send.payments?.[0]
   return latest?.status || 'sent'
