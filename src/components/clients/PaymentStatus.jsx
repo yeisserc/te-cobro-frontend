@@ -66,17 +66,21 @@ const LABELS = {
   sent: 'Cobro enviado',
 }
 
-export function PaymentStatus({ status }) {
+export function PaymentStatus({ status, manual = false }) {
   const normalized =
     status === 'verified' || status === 'pending' || status === 'rejected' ? status : 'sent'
+  const label = manual && normalized === 'verified' ? 'Marcado como pagado' : LABELS[normalized]
 
   return (
     <span className={`pay-status pay-status-${normalized}`}>
       <StatusIcon status={normalized} />
       <span className="pay-status-copy">
-        <span className="pay-status-label">{LABELS[normalized]}</span>
+        <span className="pay-status-label">{label}</span>
         {normalized === 'pending' ? (
           <span className="pay-status-hint">Pendiente de verificación</span>
+        ) : null}
+        {manual && normalized === 'verified' ? (
+          <span className="pay-status-hint">Comprobante recibido directo</span>
         ) : null}
       </span>
     </span>

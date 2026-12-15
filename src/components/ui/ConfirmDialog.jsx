@@ -8,6 +8,7 @@ export function ConfirmDialog({
   message,
   confirmLabel = 'Eliminar',
   cancelLabel = 'Cancelar',
+  tone = 'danger',
   loading = false,
   onConfirm,
   onCancel,
@@ -63,7 +64,12 @@ export function ConfirmDialog({
           >
             {cancelLabel}
           </button>
-          <AsyncButton type="button" className="btn-danger" loading={loading} onClick={onConfirm}>
+          <AsyncButton
+            type="button"
+            className={tone === 'primary' ? 'btn-primary' : 'btn-danger'}
+            loading={loading}
+            onClick={onConfirm}
+          >
             {confirmLabel}
           </AsyncButton>
         </div>
