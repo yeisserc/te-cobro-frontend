@@ -7,6 +7,7 @@ export const ROUTES = {
   clientHistory: (clientId) => `/clients/${clientId}/history`,
   collections: '/collections',
   collectionsNew: '/collections/new',
+  collectionHistory: (collectionId) => `/collections/${collectionId}/history`,
   collectionEdit: (collectionId) => `/collections/${collectionId}/edit`,
   bank: '/bank',
 }
@@ -20,11 +21,15 @@ export function isClientFormRoute(pathname) {
 }
 
 export function isClientHistoryRoute(pathname) {
-  return pathname.includes('/history')
+  return pathname.startsWith(`${ROUTES.clients}/`) && pathname.endsWith('/history')
 }
 
 export function isCollectionListRoute(pathname) {
   return pathname === ROUTES.collections
+}
+
+export function isCollectionHistoryRoute(pathname) {
+  return pathname.startsWith(`${ROUTES.collections}/`) && pathname.endsWith('/history')
 }
 
 export function isCollectionFormRoute(pathname) {

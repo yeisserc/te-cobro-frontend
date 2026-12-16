@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useAppData } from '../../context/AppDataContext'
 import {
   isCollectionFormRoute,
+  isCollectionHistoryRoute,
   isCollectionListRoute,
 } from '../../lib/routes'
 import { CollectionList } from '../collections/CollectionList'
@@ -30,6 +31,10 @@ export function CollectionsLayout() {
       cancelled = true
     }
   }, [pathname, loadCollections, setError])
+
+  if (isCollectionHistoryRoute(pathname)) {
+    return <Outlet />
+  }
 
   if (isCollectionListRoute(pathname)) {
     return (

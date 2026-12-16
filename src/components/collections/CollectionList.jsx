@@ -175,7 +175,7 @@ export function CollectionList({ showCreateButton = false }) {
                     <button
                       type="button"
                       className="client-row-main"
-                      onClick={() => navigate(ROUTES.collectionEdit(collection.id))}
+                      onClick={() => navigate(ROUTES.collectionHistory(collection.id))}
                     >
                       <span className="home-avatar" style={{ background: avatarColor(name) }}>
                         {initials(name)}

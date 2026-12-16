@@ -249,7 +249,7 @@ function ReadyHome({ home, sending, onSend, navigate }) {
             </>
           )}
           <div className="home-actions">
-            <button type="button" className="home-btn primary" onClick={() => navigate(ROUTES.collectionEdit(next.collectionId))}>
+            <button type="button" className="home-btn primary" onClick={() => navigate(ROUTES.collectionHistory(next.collectionId))}>
               Ver cobranza
             </button>
             {next.chargeSkipped ? null : (
@@ -481,7 +481,7 @@ function UpcomingList({ items }) {
         <ul className="home-rows">
           {items.slice(0, 5).map((item) => (
             <li key={`${item.collectionId}-${item.chargeDate}`}>
-              <Link to={ROUTES.collectionEdit(item.collectionId)}>
+              <Link to={ROUTES.collectionHistory(item.collectionId)}>
                 <span className="home-date-pill">{upcomingLabel(item.chargeDate)}</span>
                 <HomeAvatar name={item.clientName} />
                 <span className="home-row-copy">

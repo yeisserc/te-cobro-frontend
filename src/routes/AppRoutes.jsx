@@ -7,6 +7,7 @@ import { CollectionsLayout } from '../components/layout/CollectionsLayout'
 import BankPage from '../pages/BankPage'
 import ClientFormPage from '../pages/ClientFormPage'
 import ClientHistoryPage from '../pages/ClientHistoryPage'
+import CollectionHistoryPage from '../pages/CollectionHistoryPage'
 import CollectionFormPage from '../pages/CollectionFormPage'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
@@ -34,6 +35,7 @@ export default function AppRoutes() {
 
         <Route path={ROUTES.collections} element={<CollectionsLayout />}>
           <Route path="new" element={<CollectionFormPage />} />
+          <Route path=":collectionId/history" element={<CollectionHistoryPage />} />
           <Route path=":collectionId/edit" element={<CollectionFormPage />} />
         </Route>
 

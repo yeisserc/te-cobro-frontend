@@ -8,6 +8,7 @@ import {
   isClientHistoryRoute,
   isClientListRoute,
   isCollectionFormRoute,
+  isCollectionHistoryRoute,
   isCollectionListRoute,
 } from '../../lib/routes'
 import { ErrorBanner, SuccessBanner } from '../ui/Banners'
@@ -45,6 +46,13 @@ function getSectionMeta(pathname, clientsCount, collectionsCount, totalCurrentDe
   }
 
   if (pathname.startsWith(ROUTES.collections)) {
+    if (isCollectionHistoryRoute(pathname)) {
+      return {
+        title: 'Historial',
+        hint: 'Historial de envíos y pagos de esta cobranza.',
+        stats: null,
+      }
+    }
     if (isCollectionFormRoute(pathname) && pathname.endsWith('/new')) {
       return {
         title: 'Nueva cobranza',
