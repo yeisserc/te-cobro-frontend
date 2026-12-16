@@ -51,6 +51,12 @@ function avatarColor(name) {
   return AVATAR_COLORS[index]
 }
 
+function followupLabel(kind) {
+  if (kind === 'next_day') return 'Recobro'
+  if (kind === 'two_day') return 'Recobro · 2 días'
+  return ''
+}
+
 function greetingText(period) {
   if (period === 'afternoon') return 'Buenas tardes'
   if (period === 'evening') return 'Buenas noches'
@@ -344,7 +350,9 @@ function ActiveHome({ home, menuOpen, onOpenMenu }) {
           <p className="home-muted">Hoy todavía no se ha enviado ningún cobro.</p>
         ) : (
           <ul className="home-rows">
-            {home.todayCharges.map((item) => (
+            {home.todayCharges.map((item) => {
+              const label = followupLabel(item.kind)
+              return (
               <li key={item.id}>
                 <Link to={ROUTES.clientHistory(item.clientId)}>
                   <HomeAvatar name={item.clientName} />
@@ -352,24 +360,28 @@ function ActiveHome({ home, menuOpen, onOpenMenu }) {
                     <strong>{item.clientName}</strong>
                     <small>
                       Cuota #{item.installmentNumber} · {money.format(item.amountUsd)}
+                      {label ? ` · ${label}` : ''}
                     </small>
                   </span>
                   <span className="home-today-status">
                     <PaymentStatus status={item.status} />
                     <span className="home-today-time">
                       {formatTime(item.sentAt)}
-                      <WhatsappDeliveryStatus
-                        status={item.whatsappStatus}
-                        error={item.whatsappError}
-                        sentAt={item.sentAt}
-                        ticksOnly
-                      />
+                      {item.whatsappStatus ? (
+                        <WhatsappDeliveryStatus
+                          status={item.whatsappStatus}
+                          error={item.whatsappError}
+                          sentAt={item.sentAt}
+                          ticksOnly
+                        />
+                      ) : null}
                     </span>
                   </span>
                   <span className="home-chevron">›</span>
                 </Link>
               </li>
-            ))}
+              )
+            })}
           </ul>
         )}
       </section>
